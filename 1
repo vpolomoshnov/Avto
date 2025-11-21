@@ -1,0 +1,50 @@
+3 задание : 
+// cypress/e2e/specs/footer.cy.js
+ 
+describe('Footer Test for only.digital', () => {
+const baseUrl = 'https://only.digital';
+ 
+beforeEach(() => {
+cy.visit(baseUrl);
+});
+ 
+it('should display footer on homepage', () => {
+cy.get('footer').should('be.visible');
+});
+ 
+it('should contain company name in footer', () => {
+cy.get('footer').contains('ONLY.DIGITAL').should('be.visible');
+});
+ 
+it('should contain copyright text', () => {
+cy.get('footer').contains('© 2025 ONLY.DIGITAL').should('be.visible');
+});
+ 
+it('should contain social media links', () => {
+cy.get('footer a[href*="linkedin"]').should('be.visible');
+cy.get('footer a[href*="instagram"]').should('be.visible');
+cy.get('footer a[href*="telegram"]').should('be.visible');
+});
+ 
+it('should contain contact email', () => {
+cy.get('footer').contains('hello@only.digital').should('be.visible');
+});
+ 
+it('should contain phone number', () => {
+cy.get('footer').contains('+7 (495) 123-45-67').should('be.visible');
+});
+ 
+// Проверка на странице "О нас"
+it('should display footer on about page', () => {
+cy.visit(${baseUrl}/about);
+cy.get('footer').should('be.visible');
+});
+ 
+it('should contain same elements on about page', () => {
+cy.visit(${baseUrl}/about);
+cy.get('footer').contains('ONLY.DIGITAL').should('be.visible');
+cy.get('footer').contains('© 2025 ONLY.DIGITAL').should('be.visible');
+cy.get('footer a[href*="linkedin"]').should('be.visible');
+cy.get('footer').contains('hello@only.digital').should('be.visible');
+});
+});
